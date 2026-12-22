@@ -77,3 +77,9 @@ npm run verify
 This is the reusable public baseline. Shaan-specific hooks, project-specific gates, provider keys, private Herdr topology, raw telemetry, and personal memory remain private overlays. The public stack records those classes as explicit exclusions instead of pretending a clean clone can reproduce private state.
 
 MIT licensed.
+
+<!-- siso-os:ask -->
+---
+
+Want this set up for your business? [Talk to us](https://www.sisolabs.space/book-demo/?for=software&from=siso-agent-hooks)
+<!-- /siso-os:ask -->
