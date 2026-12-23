@@ -26,11 +26,11 @@ Portable lifecycle hooks for Claude Code and Codex. The package installs one aud
 
 Requires Node.js 20 or newer.
 
-The maintained source lives in the SISO monorepo at [`agents/harness/hooks/portable`](https://github.com/sisodias/siso/tree/main/agents/harness/hooks/portable). Clone that repository and run the commands from this package directory:
+Clone this repository and run the commands from its root:
 
 ```bash
-git clone https://github.com/sisodias/siso.git
-cd siso/agents/harness/hooks/portable
+git clone https://github.com/siso-os/siso-agent-hooks.git
+cd siso-agent-hooks
 node bin/siso-hooks.mjs install
 node bin/siso-hooks.mjs doctor
 ```
@@ -43,15 +43,21 @@ It never imports a live settings file and never copies prompts, responses, trans
 
 ## Included hooks
 
-| Hook | Outcome |
+| Hook | What it does |
 | --- | --- |
-| `agent-state` | Privacy-reduced lifecycle state for operator surfaces |
-| `checkpoint` | Metadata-only recovery checkpoint before compaction |
-| `context-guard` | Advisory when transcript size crosses a threshold |
-| `safety-guard` | Narrow denial of destructive broad-target commands |
-| `skill-events` | Privacy-reduced skill invocation telemetry |
-| `verification-state` | Mutation and successful-verification state from tool lifecycle events |
-| `verify-stop` | Verification gate after code mutation, with transcript compatibility fallback |
+| `agent-state` | Records whether the agent is working or idle, for dashboards |
+| `checkpoint` | Saves a small recovery note before the conversation is compacted, without its text |
+| `context-guard` | Warns when the conversation is getting large |
+| `safety-guard` | Blocks shell and Git commands that could destroy a lot at once, and applies a few rules to T3 Code threads |
+| `skill-events` | Logs which skills were used, without prompts or replies |
+| `verify-stop` | After code changes, asks for a check to be run before the agent says it is done |
+| `verification-state` | Keeps track of file changes and of the checks that passed |
+| `pending-stop` | Stops a turn ending while the session's own background command or pull request is still open (up to 3 times), and checks how the final reply is written |
+| `ralph-loop` | Repeats the same prompt until the job is done or a turn limit is reached; off until the `ralph-loop` skill starts it |
+| `advisor` | After edits, asks the agent to get a second opinion before finishing; off until switched on |
+| `continual-learning` | Every so often, asks the agent to update its memory; included but not switched on |
+
+Claude Code gets every hook except `continual-learning`. Codex gets `agent-state`, `checkpoint`, `context-guard`, `safety-guard`, `verification-state` and `verify-stop`.
 
 `hooks.manifest.json` is the complete machine-readable event map for both hosts.
 
