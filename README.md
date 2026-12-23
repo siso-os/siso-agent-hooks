@@ -22,6 +22,23 @@
 <!-- /siso-os:header -->
 Portable lifecycle hooks for Claude Code and Codex. The package installs one audited hook payload, generates host-specific configuration, preserves unrelated hooks, and verifies every configured file reference.
 
+<!-- siso-bigger:start siso-agent-hooks. Written by bigger.py from bigger.json in SISO's platform repo. Edit it there, not here. -->
+## The bigger picture
+
+<a href="https://www.sisolabs.space/ecosystem/zoom/#siso-agent-hooks"><picture><source media="(max-width: 600px)" srcset="https://www.sisolabs.space/ecosystem/zoom/siso-agent-hooks-phone.svg"><img src="https://www.sisolabs.space/ecosystem/zoom/siso-agent-hooks.svg" width="820" alt="A slow zoom out from Agent Hooks, to the part of SISO it belongs to, to all seven parts, to every kind of business."></picture></a>
+
+Agents are going to run a lot of the world's businesses. They'll need software that's right, tools they can trust, and somewhere to look things up. We build those parts, in the open where we can, and each one makes the others better. The aim: any business says how it works, and gets a system of its own.
+
+| | Agent Hooks |
+|---|---|
+| **Where it fits** | One of seven tools in Agent Kit, which makes the agents good. |
+| **Today** | Small guards for Claude Code and Codex. One refuses to wipe your home folder. Another asks for proof before the agent says it's done. |
+| **At 100 times the size** | Every way an agent has ever broken something is a guard that's switched on before it starts. |
+| **The impossible job** | An agent you can leave alone with your business, because the thing you fear is the thing it can't do. |
+
+The last two rows are where we're heading, not what it does yet. [See how all the parts fit together](https://www.sisolabs.space/ecosystem/).
+<!-- siso-bigger:end -->
+
 ## Install
 
 Requires Node.js 20 or newer.
