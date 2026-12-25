@@ -50,7 +50,7 @@
     {
       "id": "ralph-loop",
       "file": "hooks/ralph-loop.mjs",
-      "description": "Ralph Loop (ported from Cursor's ralph-loop plugin, MIT © Cursor): feed the same prompt back each turn until the completion promise or max_iterations. Opt-in: only acts when the ralph-loop skill wrote .claude/ralph/scratchpad.md."
+      "description": "Deprecated: replaced by siso-os/siso-ecosystem packages/compound/stop-gate.ts (siso-compound stop-check --hook). Removed from the default claude Stop profile; kept only for compatibility. Opt-in: only acts when .claude/ralph/scratchpad.md exists."
     },
     {
       "id": "advisor",
@@ -91,7 +91,6 @@
           { "hook": "verify-stop", "timeout": 10 },
           { "hook": "agent-state", "args": ["idle"], "async": true },
           { "hook": "pending-stop", "args": ["stop"], "timeout": 10 },
-          { "hook": "ralph-loop", "timeout": 10 },
           { "hook": "advisor", "args": ["stop"], "timeout": 10 }
         ],
         "SessionEnd": [

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// DEPRECATED: Replaced by siso-os/siso-ecosystem packages/compound/stop-gate.ts (siso-compound stop-check --hook).
+// Removed from the default Claude Code Stop profile; kept here for compatibility with existing callers.
 // Ralph Loop stop hook.
 // When the agent finishes a turn, this hook decides whether to feed the
 // same prompt back for another iteration or let the session end.
@@ -51,6 +53,7 @@ function stop(hookInput) {
 
   // No active loop. Let the session end.
   if (!existsSync(stateFile)) return null;
+  process.stderr.write('DEPRECATED: ralph-loop is replaced by siso-os/siso-ecosystem packages/compound/stop-gate.ts (siso-compound stop-check --hook).\n');
 
   // Bind the loop to the first session that reaches it; stay out of every other session.
   const session = String(hookInput.session_id || '');

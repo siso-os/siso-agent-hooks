@@ -70,11 +70,11 @@ It never imports a live settings file and never copies prompts, responses, trans
 | `verify-stop` | After code changes, asks for a check to be run before the agent says it is done |
 | `verification-state` | Keeps track of file changes and of the checks that passed |
 | `pending-stop` | Stops a turn ending while the session's own background command or pull request is still open (up to 3 times), and checks how the final reply is written |
-| `ralph-loop` | Repeats the same prompt until the job is done or a turn limit is reached; off until the `ralph-loop` skill starts it |
+| `ralph-loop` | Deprecated — replaced by `siso-os/siso-ecosystem` `packages/compound/stop-gate.ts` (`siso-compound stop-check --hook`); removed from the default Claude Code profile, kept for compatibility |
 | `advisor` | After edits, asks the agent to get a second opinion before finishing; off until switched on |
 | `continual-learning` | Every so often, asks the agent to update its memory; included but not switched on |
 
-Claude Code gets every hook except `continual-learning`. Codex gets `agent-state`, `checkpoint`, `context-guard`, `safety-guard`, `verification-state` and `verify-stop`.
+Claude Code gets every hook except `ralph-loop` (deprecated) and `continual-learning`. Codex gets `agent-state`, `checkpoint`, `context-guard`, `safety-guard`, `verification-state` and `verify-stop`.
 
 `hooks.manifest.json` is the complete machine-readable event map for both hosts.
 
