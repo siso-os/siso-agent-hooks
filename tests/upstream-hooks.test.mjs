@@ -73,6 +73,21 @@ test('ralph-loop: another session sharing the checkout is never fed the prompt',
   assert.equal(ralph(dir, { session_id: 's2' }), null);
 });
 
+test('ralph-loop: deprecated out of default claude Stop profile and warns on stderr when active', () => {
+  const manifest = JSON.parse(readFileSync(join(resolve(import.meta.dirname, '..'), 'hooks.manifest.json'), 'utf8'));
+  assert.equal(manifest.profiles.claude.events.Stop.some((entry) => entry.hook === 'ralph-loop'), false);
+  const dir = project();
+  ralphState(dir);
+  const env = { ...process.env, CLAUDE_PROJECT_DIR: dir };
+  delete env.SISO_RALPH_LOOP;
+  const result = spawnSync(process.execPath, [join(hooks, 'ralph-loop.mjs')], {
+    input: JSON.stringify({ session_id: 's1', hook_event_name: 'Stop', stop_hook_active: false }),
+    encoding: 'utf8', env, timeout: 5000
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /DEPRECATED:.*stop-gate\.ts/);
+});
+
 function advisorState(dir, state = {}) {
   mkdirSync(join(dir, '.claude', 'advisor'), { recursive: true });
   writeFileSync(join(dir, '.claude', 'advisor', 'state.json'), JSON.stringify({ enabled: true, model: 'opus', ...state }));
