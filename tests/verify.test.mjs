@@ -13,7 +13,7 @@ test('privacy verifier scans publishable files outside hooks', () => {
 
   const fixture = join(root, 'privacy-leak.fixture');
   try {
-    writeFileSync(fixture, ['', 'Users', 'shaan' + 'sisodia', 'private'].join('/'));
+    writeFileSync(fixture, ['', 'Users', 'example-user', 'private'].join('/'));
     const leaked = spawnSync(process.execPath, [verifier], { cwd: root, encoding: 'utf8' });
     assert.notEqual(leaked.status, 0);
     assert.match(leaked.stderr, /privacy-leak\.fixture/);
