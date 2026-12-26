@@ -7,8 +7,8 @@ const root = resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(readFileSync(join(root, 'hooks.manifest.json'), 'utf8'));
 const failures = [];
 const privatePatterns = [
-  ['', 'Users', 'shaan' + 'sisodia'].join('/'),
-  ['tail100d11', 'ts', 'net'].join('.'),
+  ['', 'Users', ''].join('/'),
+  ['', 'ts', 'net'].join('.'),
   ['ANTHROPIC', 'AUTH', 'TOKEN'].join('_'),
   ['OPENAI', 'API', 'KEY'].join('_'),
   ['.minimax', 'key'].join('-')
